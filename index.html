@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>منوی فروشگاه</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Tahoma, "Vazirmatn", sans-serif;
+    background: var(--tg-theme-bg-color, #18141f);
+    color: var(--tg-theme-text-color, #ffffff);
+    padding: 16px;
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); filter: brightness(0.9); }
+  .btn-full { width: 100%; }
+  .green  { background: linear-gradient(180deg, #34c759, #28a745); }
+  .blue   { background: linear-gradient(180deg, #2f9bff, #1a73e8); }
+  .badge {
+    font-size: 11px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-right: 4px;
+  }
+  .title {
+    text-align: center;
+    font-size: 15px;
+    opacity: 0.75;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="title">🌐 منوی فروشگاه تونل نامحدود</div>
+  <div class="menu">
+    <button class="btn blue btn-full" data-action="buy_start">🛒 خرید سرویس</button>
+    <button class="btn green btn-full" data-action="my_orders">🎫 سرویس های من</button>
+    <button class="btn green btn-full" data-action="support">🆘 پشتیبانی</button>
+    <button class="btn blue btn-full" data-action="trial">🎁 اکانت تست <span class="badge">FREE</span></button>
+  </div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  const tg = window.Telegram ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  document.querySelectorAll(".btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const action = btn.getAttribute("data-action");
+      const payload = JSON.stringify({ action });
+      if (tg) {
+        tg.sendData(payload);
+      } else {
+        // حالت تست خارج از تلگرام
+        alert("action: " + action);
+      }
+    });
+  });
+</script>
+</body>
+</html>
